@@ -2,7 +2,7 @@
 
 # 신비한 바다의 나디아 · FM TOWNS 한글 패치 v0.7
 
-**[Windows 패처 다운로드](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/FMTOWNS-Nadia-Kr-v0.7-Windows.zip)** · [릴리스 안내](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/tag/v0.7) · [트랙별 해시](docs/HASHES.md) · [오류 제보](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/issues)
+**[Windows 패처 R2 다운로드](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/FMTOWNS-Nadia-Kr-v0.7-Windows-R2.zip)** · [릴리스 안내](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/tag/v0.7) · [트랙별 해시](docs/HASHES.md) · [오류 제보](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/issues)
 
 FM TOWNS 일본판 《신비한 바다의 나디아》 CD 3장에 적용하는 비공식 한글 패치입니다. 장과 나디아의 대화부터 노틸러스호 함교의 명령, 그라탱을 조사할 때 나오는 지문까지 한국어로 읽을 수 있습니다.
 
@@ -38,6 +38,32 @@ PC와 Retroid Pocket Nova에서 개발 중 촬영한 화면입니다. 일부 문
 | ![시작과 불러오기](screenshots/menu.png) | ![장면 전환 노래 자막](screenshots/song.png) |
 
 ## 패치 방법
+
+### Windows 패처 R2 · 병합부터 한 번에 진행하기
+
+**[자동 병합 패처 R2 다운로드](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/FMTOWNS-Nadia-Kr-v0.7-Windows-R2.zip)** · [ZIP과 EXE의 SHA-256](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/SHA256SUMS-v0.7-Windows-R2.txt)
+
+한글판 데이터는 v0.7과 같습니다. 이미 한글판을 만들었다면 다시 패치할 필요가 없습니다.
+
+![Windows 패처 R2](screenshots/patcher-r2.jpg)
+
+1. 일본판 CD 3장의 압축을 풀고, `NadiaPatcher.exe`에서 아래 예시의 **Nadia 폴더 하나**를 선택하세요. PC 안에서 처리하며 파일을 업로드할 필요가 없습니다.
+2. 결과를 저장할 상위 폴더를 고르세요. 작업당 약 1.5 GB가 필요합니다.
+3. **병합 후 한글 패치**를 누르세요. CD별로 원본을 합치고 세 장의 SHA-256을 확인한 뒤 데이터 트랙만 패치합니다. 결과는 새 폴더 `Nadia-KR-v0.7`에 저장됩니다.
+
+~~~text
+Nadia                       ← 이 폴더를 선택
+├─ Disc A    트랙 01~10     BIN 10개 + CUE 1개
+├─ Disc B    트랙 01~13     BIN 13개 + CUE 1개
+└─ Disc C    트랙 01~15     BIN 15개 + CUE 1개
+~~~
+
+분할본은 **BIN 38개**가 필요합니다. 트랙 01은 데이터, 02부터는 음성·음악입니다. 합본은 오디오까지 포함된 BIN이 CD마다 한 개면 됩니다. 파일명과 폴더명은 바꾸지 않아도 됩니다. 원본 CUE는 그대로 두세요. 패처가 BIN의 해시로 트랙 순서를 찾아 합본용 CUE를 새로 만듭니다.
+
+- **원본 검사**로 누락되거나 내용이 다른 트랙 번호를 확인할 수 있습니다.
+- **원본 병합만**을 누르면 `Nadia-JP-Merged`에 일본판 BIN/CUE 3쌍을 저장합니다. 한글판을 만들 때 이 버튼을 먼저 누를 필요는 없습니다.
+
+### 기존 Windows 패처 사용법
 
 **원본 게임 CD와 BIOS는 배포 파일에 포함되어 있지 않습니다.** [Windows ZIP](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/FMTOWNS-Nadia-Kr-v0.7-Windows.zip)에 한글 패치 데이터가 들어 있습니다.
 
@@ -116,6 +142,13 @@ v0.7은 10차 시험판을 묶은 공개 버전입니다. 기계번역 초안을
 ```powershell
 python tools/patch.py "D:\Nadia-JP" "D:\Nadia-KR-v0.7"
 ```
+
+R2에서는 아래 두 명령으로 원본 검사와 일본판 병합만 실행할 수도 있습니다.
+
+~~~powershell
+python tools/patch.py --check "D:\Nadia-JP"
+python tools/patch.py --merge-only "D:\Nadia-JP" "D:\Nadia-JP-Merged"
+~~~
 
 다른 BPS 패처로 작업할 때는 [patch 폴더](patch)의 디스크별 BPS를 **분할본의 해당 트랙 01에만** 적용하세요. 분할본을 그대로 쓸 경우 기존 CUE가 가리키는 파일명과 원본 오디오 트랙을 유지하세요. 저장소의 CUE는 합본 BIN 전용입니다.
 
