@@ -43,13 +43,14 @@ PC와 Retroid Pocket Nova에서 개발 중 촬영한 화면입니다. 일부 문
 
 **[자동 병합 패처 R2 다운로드](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/FMTOWNS-Nadia-Kr-v0.7-Windows-R2.zip)** · [ZIP과 EXE의 SHA-256](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/SHA256SUMS-v0.7-Windows-R2.txt)
 
-한글판 데이터는 v0.7과 같습니다. 이미 한글판을 만들었다면 다시 패치할 필요가 없습니다.
+이미 v0.7 한글판을 만들었다면 다시 패치할 필요가 없습니다.
 
 ![Windows 패처 R2](screenshots/patcher-r2.jpg)
 
-1. 일본판 CD 3장의 압축을 풀고, `NadiaPatcher.exe`에서 아래 예시의 **Nadia 폴더 하나**를 선택하세요. PC 안에서 처리하며 파일을 업로드할 필요가 없습니다.
-2. 결과를 저장할 상위 폴더를 고르세요. 작업당 약 1.5 GB가 필요합니다.
-3. **병합 후 한글 패치**를 누르세요. CD별로 원본을 합치고 세 장의 SHA-256을 확인한 뒤 데이터 트랙만 패치합니다. 결과는 새 폴더 `Nadia-KR-v0.7`에 저장됩니다.
+1. Windows 64비트에서 R2 ZIP을 풀고 `NadiaPatcher.exe`를 실행하세요.
+2. 일본판 CD 3장이 들어 있는 **Nadia 폴더 하나**를 선택하세요. 원본이 압축되어 있다면 먼저 풀어 주세요. 파일은 PC 안에서 처리합니다.
+3. 결과를 저장할 상위 폴더를 고르세요. 작업당 약 1.5 GB가 필요합니다.
+4. **병합 후 한글 패치**를 누르세요. CD별로 원본을 합치고 세 장의 SHA-256을 확인한 뒤 데이터 트랙만 패치합니다. 결과는 새 폴더 `Nadia-KR-v0.7`에 저장됩니다.
 
 ~~~text
 Nadia                       ← 이 폴더를 선택
@@ -63,16 +64,9 @@ Nadia                       ← 이 폴더를 선택
 - **원본 검사**로 누락되거나 내용이 다른 트랙 번호를 확인할 수 있습니다.
 - **원본 병합만**을 누르면 `Nadia-JP-Merged`에 일본판 BIN/CUE 3쌍을 저장합니다. 한글판을 만들 때 이 버튼을 먼저 누를 필요는 없습니다.
 
-### 기존 Windows 패처 사용법
+**원본 게임 CD와 BIOS는 배포 파일에 포함되어 있지 않습니다.** 원본과 기존 결과 폴더는 덮어쓰지 않습니다.
 
-**원본 게임 CD와 BIOS는 배포 파일에 포함되어 있지 않습니다.** [Windows ZIP](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/FMTOWNS-Nadia-Kr-v0.7-Windows.zip)에 한글 패치 데이터가 들어 있습니다.
-
-1. 일본판 CD A, B, C를 준비합니다. 트랙별로 나뉜 BIN과 디스크별로 합친 BIN을 모두 지원합니다. 압축 파일은 먼저 풀어 주세요.
-2. Windows 64비트에서 배포 ZIP을 풀고 `NadiaPatcher.exe`를 실행합니다. 약 1.5 GB의 여유 공간이 필요합니다.
-3. 일본판 원본 폴더에서 세 장이 모두 들어 있는 상위 폴더를 선택합니다. 하위 폴더도 검사하므로 파일 이름을 바꿀 필요가 없습니다.
-4. 저장 위치를 고르고 **한글 패치 적용**을 누릅니다. SHA-256 검증이 끝나면 선택한 위치에 `Nadia-KR-v0.7` 폴더가 생깁니다. 원본과 기존 결과 폴더는 덮어쓰지 않습니다.
-
-원본 확인 중 `B-03`이 표시되면 CD B의 3번 트랙이 없거나 내용이 다른 경우입니다. [원본 트랙별 해시](docs/HASHES.md)로 확인하세요. ISO, CHD, 이미 패치한 BIN은 직접 입력할 수 없습니다.
+원본 검사에서 특정 CD와 트랙 번호가 표시되면 해당 BIN이 없거나 내용이 다른 경우입니다. [원본 트랙별 해시](docs/HASHES.md)로 확인하세요. ISO, CHD, 이미 패치한 BIN은 직접 입력할 수 없습니다.
 
 ## 실행 방법
 
