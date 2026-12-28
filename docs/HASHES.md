@@ -1,30 +1,38 @@
-# v0.71 파일 검증
+# v0.9 파일 검증
 
-[패치 및 실행 안내](../README.md) · [패처가 사용하는 해시 데이터](../patch/manifest.json)
+[패치 및 실행 안내](../README.md) · [패처 해시 데이터](../patch/manifest.json)
 
 ## 디스크 전체 SHA-256
 
-패치 전은 CD 한 장의 모든 트랙을 CUE의 FILE 순서로 이어 읽은 값입니다. 패치 후는 한 장당 하나로 합친 결과 BIN입니다. 트랙 01은 MODE1/2352이며 오디오 트랙은 패치 전후가 같습니다.
+일본판은 각 CD의 BIN을 원본 CUE 순서로 합친 값입니다. 출력 파일명은 두 방식이 같으므로 선택한 음성 방식의 행과 비교하세요.
 
-| CD | 구분 | SHA-256 |
-|:--:|:--:|:--|
-| A | 패치 전 | `08470370d4ed9cc6362fe30e9cadfd8142713a507d03932873aaf0230f871ca2` |
-| A | 패치 후 | `e7e2381b5673afe2465b667ffa7148e8a4bff7725ad603ca3feb97f023fb31e6` |
-| B | 패치 전 | `73e8ef171d383803d9e769893189b842db362ae288b31bdf431d8c31180f281f` |
-| B | 패치 후 | `5be70a782014fcc18593415b10ccfd9abb09f16a11ff21240d9308810b6426a0` |
-| C | 패치 전 | `70fe5c5e5ac8a8cc00a4110d7af3b4393a71c4e1054a67e1b9ed95b4d2338257` |
-| C | 패치 후 | `52b6f43473c050625b814913e4bdea31eeee0fa0c0d63ea2686278aab9b5957a` |
+| CD | 파일 | SHA-256 |
+|:--:|:--|:--|
+| A | 일본판 원본 | `08470370d4ed9cc6362fe30e9cadfd8142713a507d03932873aaf0230f871ca2` |
+| A | 모노 | `2b019de32ea0bfbe8b12b165116eb9673e8eaed768fdb309da7fdffd06039af1` |
+| A | 스테레오 | `8908086f848aafeacb02808406af53514422c779223639c24a7d1f7a0d288f71` |
+| B | 일본판 원본 | `73e8ef171d383803d9e769893189b842db362ae288b31bdf431d8c31180f281f` |
+| B | 모노 | `79f8076a7f36754ab0e61013ed62aa202e6f35e63b46a0eb15cd01ec3fccb8a7` |
+| B | 스테레오 | `292a44afd2294f4b4eb19d8bc6e99655a1d68030b74882bc8194ca3da4c7d9d7` |
+| C | 일본판 원본 | `70fe5c5e5ac8a8cc00a4110d7af3b4393a71c4e1054a67e1b9ed95b4d2338257` |
+| C | 모노 | `af74fc2d391e552006aae9fda7e099c08cb7b8c042ca994c63f207739b0cdd8a` |
+| C | 스테레오 | `5ef0e37cf29b219ded825c6aff87afe509039613fc8b245e6ed550fee59fa726` |
 
-## 트랙 01 SHA-256
+## BPS 적용 직후 트랙 01
 
-| CD | 구분 | SHA-256 |
-|:--:|:--:|:--|
-| A | 패치 전 | `a5d2f3d7a314cb38c1a1256c4d43a11e2735ae19021c2e8b206c9494c9f89fea` |
-| A | 패치 후 | `2ddd13006d73090cd95519f1592245767acdf5e8428ee29303411d65cd374ee4` |
-| B | 패치 전 | `28880bf0d786c76ffb8748985374cac54194d492059984edf29a62402edbafb4` |
-| B | 패치 후 | `5f432d9d4bd003a1f17708863f1ab5488f7a5c0c38e6d28eb1210c52bc29780a` |
-| C | 패치 전 | `047c15d97e50b384e1ee8a96c550f07b3564df4283b7c1d2452d753e759fdc8b` |
-| C | 패치 후 | `88d88db84312b70d49867c8e706d3eedd67efd4ef44c45347a3691ccd2de4eb9` |
+아래 값은 음성을 배치하기 전의 62,445,600바이트 데이터 트랙 기준입니다. 모노 B와 C는 이 단계 뒤에 데이터 트랙의 빈 공간을 줄입니다. 최종 파일 검사는 위의 **디스크 전체 SHA-256**을 사용하세요.
+
+| CD | 파일 | SHA-256 |
+|:--:|:--|:--|
+| A | 일본판 원본 | `a5d2f3d7a314cb38c1a1256c4d43a11e2735ae19021c2e8b206c9494c9f89fea` |
+| A | 모노 | `8399d209192bbc86464ffb537b8726484c957193c7824925fe7ea7fae7c718ad` |
+| A | 스테레오 | `8d1fb3e89795d48dea8cae4cedbb5e1e223779d51725f86b4040c10746522c78` |
+| B | 일본판 원본 | `28880bf0d786c76ffb8748985374cac54194d492059984edf29a62402edbafb4` |
+| B | 모노 | `0522b01a3a17a8d4ff14e81bf507f98d48dbf2f959d2a56a58505a87dca82a6f` |
+| B | 스테레오 | `74b5cbaadc53d5bc46972cb176833681befba16dd711bee413d84a938bf1b5cb` |
+| C | 일본판 원본 | `047c15d97e50b384e1ee8a96c550f07b3564df4283b7c1d2452d753e759fdc8b` |
+| C | 모노 | `4e66f9af82eab533ba65ae7c9c05aa4e32cf2f7e0a291581e79635d9105892f0` |
+| C | 스테레오 | `268a10f5293ae1d9f736d89b1015524c4bbbc6a1186ce480b11b96ae22914b3f` |
 
 ## 일본판 분할 BIN
 
@@ -91,19 +99,35 @@
 
 | 파일 | SHA-256 |
 | --- | --- |
-| `NADIA-A-Track01.bps` | `bffb6eb5aaf928773c406b3aba413debea7885a7e21ba27c5da369f794109583` |
-| `NADIA-B-Track01.bps` | `6e784beb61fb436b48075a55bfad494a9ff77be8bd97fbdb718603d473be13c1` |
-| `NADIA-C-Track01.bps` | `8e056aa0428ccb385e4e733b5ada3c4f54081b9dd21b585b3c4e6d30ec0ef5ea` |
+| `NADIA-A-Stereo-Track01.bps` | `2e64efbb608db8af74bd5f8b8052c08d22fe3b9bedc80da13414adbeeb4795a9` |
+| `NADIA-A-Track01.bps` | `b60a6b01aec6e3a5288b346e2e103bf600e128884c3d91acce57f43be4790e6c` |
+| `NADIA-B-Stereo-Track01.bps` | `8d5bd36dae2fe6bff832f6cf7d5ea81e386dbfd4f104f0561a8527ff4c4fb3da` |
+| `NADIA-B-Track01.bps` | `f0310b4c51360adf7fc7c286d8e901d5d5d47445d8f4229454cc330345ab76ff` |
+| `NADIA-C-Stereo-Track01.bps` | `f4adf93400e6e4ec0fd331516b01cfe892b29314975fe5693fb36fc29a3b5ef8` |
+| `NADIA-C-Track01.bps` | `960947e54e38ea091d827430e9f710b25593979dbed8321789244df046f5a5a5` |
 
-## 패치 직후 생성 파일
+## 패치 직후 파일 · 모노
 
 | 파일 | SHA-256 |
 | --- | --- |
-| `NADIA-A.bin` | `e7e2381b5673afe2465b667ffa7148e8a4bff7725ad603ca3feb97f023fb31e6` |
+| `NADIA-A.bin` | `2b019de32ea0bfbe8b12b165116eb9673e8eaed768fdb309da7fdffd06039af1` |
 | `NADIA-A.cue` | `079d84db8fc2155605715023e725b00bfd0462d0243385808ef6fca9a7b5d56d` |
-| `NADIA-B.bin` | `5be70a782014fcc18593415b10ccfd9abb09f16a11ff21240d9308810b6426a0` |
+| `NADIA-B.bin` | `79f8076a7f36754ab0e61013ed62aa202e6f35e63b46a0eb15cd01ec3fccb8a7` |
+| `NADIA-B.cue` | `60b98f3b573b6f2fd180b5b1ea5feaefa522f69f889dde0dc8e414fd653409d2` |
+| `NADIA-C.bin` | `af74fc2d391e552006aae9fda7e099c08cb7b8c042ca994c63f207739b0cdd8a` |
+| `NADIA-C.cue` | `680925846e56cc081686cae22236145485cb91c3ef80f72eeddb1516716be254` |
+| `NADIA-KR.m3u` | `39a5d9ebfff2e954d5689383402a03911b48045ba6a6dd05ae2a3303dbff691d` |
+| `NADIA-USER.hdm` | `1803b461891d8d286c890d002406840fe4d4056d4adb4d9ecd68b811437c2394` |
+
+## 패치 직후 파일 · 스테레오
+
+| 파일 | SHA-256 |
+| --- | --- |
+| `NADIA-A.bin` | `8908086f848aafeacb02808406af53514422c779223639c24a7d1f7a0d288f71` |
+| `NADIA-A.cue` | `079d84db8fc2155605715023e725b00bfd0462d0243385808ef6fca9a7b5d56d` |
+| `NADIA-B.bin` | `292a44afd2294f4b4eb19d8bc6e99655a1d68030b74882bc8194ca3da4c7d9d7` |
 | `NADIA-B.cue` | `71c98c3d0b1814c8319d10eb39d8522ea9987ec215e00b1f45ef366e987ff04a` |
-| `NADIA-C.bin` | `52b6f43473c050625b814913e4bdea31eeee0fa0c0d63ea2686278aab9b5957a` |
+| `NADIA-C.bin` | `5ef0e37cf29b219ded825c6aff87afe509039613fc8b245e6ed550fee59fa726` |
 | `NADIA-C.cue` | `8436dd430dea0f2f78e70eea803f60161e2735266b41a7dfe3cc61f611228df4` |
 | `NADIA-KR.m3u` | `39a5d9ebfff2e954d5689383402a03911b48045ba6a6dd05ae2a3303dbff691d` |
 | `NADIA-USER.hdm` | `1803b461891d8d286c890d002406840fe4d4056d4adb4d9ecd68b811437c2394` |

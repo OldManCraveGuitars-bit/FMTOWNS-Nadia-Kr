@@ -11,12 +11,44 @@ import sys
 import tempfile
 import zlib
 
-VERSION = 'v0.71'
+def expand_audio(path,d):
+    disc=DISCS[d]
+    temp=path.with_suffix('.dual')
+    with path.open('rb') as f, temp.open('xb') as out:
+        out.write(f.read(disc['data_sectors']*2352))
+        out.write(bytes(disc['first_audio']*2352-out.tell()))
+        for side,s,e in disc['cuts']:
+            f.seek(s*2352)
+            skip=0 if side=='L' else 2
+            count=(e-s)*2352
+            while count:
+                n=min(count,1048576)
+                raw=f.read(n)
+                if len(raw)!=n:
+                    verify(d=='C' and side=='R' and e==223950 and n-len(raw)<=176400,'CD C 끝 위치 불일치')
+                    raw=raw.ljust(n,b'\0')
+                ab=bytearray(n)
+                ab[0::4]=ab[2::4]=raw[skip::4]
+                ab[1::4]=ab[3::4]=raw[skip+1::4]
+                out.write(ab)
+                count-=n
+        verify(out.tell()==disc['sectors']*2352<=359849*2352,'80분 CD 용량 오류')
+    os.replace(temp,path)
+
+
 DATA = (Path(sys._MEIPASS) if getattr(sys, 'frozen', False)
         else Path(__file__).resolve().parents[1]) / 'patch'
 MANIFEST = json.loads((DATA / 'manifest.json').read_text('utf8'))
 DISCS = MANIFEST['discs']
-OUTPUT = MANIFEST['output']
+VERSION = MANIFEST['version']
+MODES = {'mono': '모노', 'stereo': '스테레오'}
+OUTPUTS = {'mono': MANIFEST['output'], 'stereo': MANIFEST['stereo_output']}
+
+
+def output_folder(audio):
+    return f'Nadia-KR-{VERSION}-{audio.capitalize()}'
+
+
 BLOCK = 1024 * 1024
 
 
@@ -38,7 +70,7 @@ def digest(path):
 
 
 def apply_bps(source, patch):
-    """Read only the BPS commands used by the three supplied patches."""
+    """Read only the BPS commands used by the supplied patches."""
     verify(patch[:4] == b'BPS1' and len(patch) > 16, 'BPS 헤더 오류')
     source_crc, target_crc, patch_crc = struct.unpack_from('<III', patch, len(patch)-12)
     verify(zlib.crc32(patch[:-4]) == patch_crc, 'BPS 검사 오류')
@@ -99,7 +131,7 @@ def blank_floppy():
 def identify(root, notify, report=None):
     """Resolve split or combined BINs in the order of the verified Japanese CUEs."""
     verify(root.is_dir(), 'CD A, B, C가 모두 들어 있는 원본 폴더를 선택하세요.')
-    sizes = {d['size'] for d in DISCS.values()}
+    sizes = {d[k] for d in DISCS.values() for k in ('size', 'dual_size')}
     sizes.update(t['size'] for d in DISCS.values() for t in d['tracks'])
     candidates = []
     for folder, subdirs, files in os.walk(root):
@@ -126,7 +158,7 @@ def identify(root, notify, report=None):
             bad = [f'{n:02}' for n, t in enumerate(items, 1) if t['sha256'] not in found]
             info = f'분할 {len(tracks[d])}/{len(items)}'
             if bad:
-                if disc['patched'] in found:
+                if any(mode[f'NADIA-{d}.bin'] in found for mode in OUTPUTS.values()):
                     reason = '이미 한글 패치한 BIN입니다.'
                 elif not tracks[d]:
                     reason = '일본판 CD 전체를 찾지 못했습니다.'
@@ -158,33 +190,45 @@ def merge_disc(stage, d, files, notify):
                     writer.write(chunk)
     notify(f'CD {d}   병합한 일본판 SHA-256 대조', 1)
     verify(digest(out) == disc['original'], f'CD {d} 병합 결과가 일본판 원본과 다릅니다.')
-    shutil.copyfile(DATA/cue.name, cue)
-    verify(digest(cue) == OUTPUT[cue.name], f'CD {d} CUE 검증 실패')
+    shutil.copyfile(DATA/('JP-'+cue.name), cue)
+    verify(digest(cue) == disc['original_cue'], f'CD {d} CUE 검증 실패')
 
 
-def patch_disc(stage, d):
+def patch_disc(stage, d, audio):
+    mono = audio == 'mono'
+    output = OUTPUTS[audio]
+    suffix = '' if mono else '-Stereo'
     disc = DISCS[d]
-    patch = (DATA / f'NADIA-{d}-Track01.bps').read_bytes()
-    verify(sha(patch) == disc['bps'], f'CD {d} BPS 파일 손상')
+    patch = (DATA / f'NADIA-{d}{suffix}-Track01.bps').read_bytes()
+    verify(sha(patch) == disc['bps' if mono else 'stereo_bps'], f'CD {d} BPS 파일 손상')
     out = stage / f'NADIA-{d}.bin'
     with out.open('r+b') as stream:
         original = stream.read(disc['tracks'][0]['size'])
         verify(sha(original) == disc['tracks'][0]['sha256'], f'CD {d} 트랙 01 원본 불일치')
         modified = apply_bps(original, patch)
-        verify(sha(modified) == disc['patched_track'], f'CD {d} 데이터 트랙 검증 실패')
+        verify(sha(modified) == disc['patched_track' if mono else 'stereo_track'], f'CD {d} 데이터 트랙 검증 실패')
         stream.seek(0)
         stream.write(modified)
-    verify(digest(out) == OUTPUT[out.name] == disc['patched'], f'CD {d} 한글판 검증 실패')
+    cue = out.with_suffix('.cue')
+    if mono:
+        shutil.copyfile(DATA / cue.name, cue)
+        expand_audio(out, d)
+    # For original stereo keep both the merged CUE and all CD-DA sectors intact.
+    verify(digest(cue) == output[cue.name], f'CD {d} CUE 오류')
+    verify(out.stat().st_size == disc['dual_size' if mono else 'size'], f'CD {d} 길이 오류')
+    verify(digest(out) == output[out.name], f'CD {d} 한글판 검증 실패')
 
 
-def build(folder, dest, notify, merge_only=False, report=None):
+def build(folder, dest, notify, merge_only=False, report=None, audio='mono'):
+    verify(audio in MODES, '음성 설정을 확인하세요.')
     folder = Path(folder).resolve()
     dest = Path(dest).resolve()
     verify(not dest.exists(), '결과 폴더가 이미 있습니다. 다른 저장 위치를 지정하세요.\n' + str(dest))
     tracks = identify(folder, notify, report)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    verify(shutil.disk_usage(dest.parent).free >= sum(d['size'] for d in DISCS.values()) + 8*BLOCK,
-           '저장 공간이 부족합니다. 1.5 GB 이상 확보해 주세요.')
+    required = sum(d['size'] for d in DISCS.values()) if merge_only or audio == 'stereo' else sum(d['dual_size'] for d in DISCS.values()) + max(d['size'] for d in DISCS.values())
+    verify(shutil.disk_usage(dest.parent).free >= required + 16*BLOCK,
+           f'저장 공간이 부족합니다. 작업 공간을 {(required+16*BLOCK)/1e9:.2f} GB 이상 확보해 주세요.')
     # Only the staging directory is ever opened for writing, including for combined input.
     with tempfile.TemporaryDirectory(dir=dest.parent, prefix='.nadia-') as temp:
         stage = Path(temp) / 'out'
@@ -198,8 +242,8 @@ def build(folder, dest, notify, merge_only=False, report=None):
                 report(d, '일본판 검증 완료')
         if not merge_only:
             for j, d in enumerate(DISCS):
-                notify(f'CD {d}   트랙 01 한글 패치 및 결과 검증', 69+10*j)
-                patch_disc(stage, d)
+                notify(f'CD {d}   {MODES[audio]} 한글 패치 및 검증', 69+10*j)
+                patch_disc(stage, d, audio)
                 if report:
                     report(d, '한글판 검증 완료')
             for name in ('NADIA-USER.hdm', 'NADIA-KR.m3u'):
@@ -207,11 +251,11 @@ def build(folder, dest, notify, merge_only=False, report=None):
                     (stage/name).write_bytes(blank_floppy())
                 else:
                     shutil.copyfile(DATA/name, stage/name)
-                verify(digest(stage/name) == OUTPUT[name], name+' 검증 실패')
+                verify(digest(stage/name) == OUTPUTS[audio][name], name+' 검증 실패')
         verify(not dest.exists(), '이미 존재하는 결과 폴더입니다.')
         stage.rename(dest)
     notify('일본판 BIN/CUE 3쌍을 저장했습니다.' if merge_only else
-           '한글판 CD 3장과 실행 목록, 저장 플로피를 만들었습니다.', 100)
+           f'{MODES[audio]} 한글판 CD 3장과 실행 목록, 저장 플로피를 만들었습니다.', 100)
     return dest
 
 
@@ -234,9 +278,17 @@ Nadia   ← 이 상위 폴더 선택
 ‘원본 검사’로 CD별 파일을 확인할 수 있습니다. 누락 또는 불일치가
 나오면 해당 번호의 원본 BIN과 상위 폴더를 다시 확인하세요.
 
-‘병합 후 한글 패치’는 CD별 병합과 원본 검증을 먼저 진행합니다.
-한글판은 Nadia-KR-v0.71에 저장됩니다. RetroArch에서는
-NADIA-KR.m3u를 열고, 실기용으로 기록할 때는 각 CUE를 여세요.
+음성 방식을 고른 뒤 ‘한글 패치’를 누르세요.
+• 모노는 대사를 양쪽 스피커로 똑같이 재생합니다. 기본값입니다.
+  약 2.51 GB이며 80분 CD-R 3장에 들어갑니다.
+• 스테레오는 일본판의 좌우 채널을 유지합니다. 약 1.49 GB입니다.
+  각 채널에 다른 대사가 있어 한쪽에서만 들릴 수 있습니다.
+두 방식은 번역과 자막이 같습니다. FM과 PCM 효과음은 유지합니다.
+
+기존 판에서 바꿀 때는 세이브를 먼저 백업하세요. BIN 3개와 CUE 3개를
+모두 교체하고 HDM과 D77은 유지하세요. 다른 버전의 CUE와 섞지 마세요.
+KairoTowns는 ‘라이브러리 관리 → 모든 파일 다시 확인’ 후 NADIA-A.cue
+항목을 실행하세요. RetroArch에서는 NADIA-KR.m3u를 여세요.
 
 ‘원본 병합만’은 일본판 BIN/CUE 3쌍을 Nadia-JP-Merged에 저장합니다.
 이 단계는 선택 사항입니다. 한글판만 필요하면 바로 패치하세요."""
@@ -251,7 +303,7 @@ def gui():
         import ctypes
         ctypes.windll.user32.SetProcessDPIAware()
     w = tk.Tk()
-    w.title('신비한 바다의 나디아  ·  한글 패치 '+VERSION+'  ·  패처 R3')
+    w.title('신비한 바다의 나디아  ·  한글 패치 '+VERSION+'  ·  패처 R9 · 음성 선택')
     w.resizable(True, False)
     w.columnconfigure(0, weight=1)
     w.option_add('*Font', '{Malgun Gothic} 10')
@@ -261,7 +313,7 @@ def gui():
     header.grid(sticky='ew')
     tk.Label(header, text='신비한 바다의 나디아', fg='white', bg=navy,
              font=('Malgun Gothic', 16, 'bold')).pack(side='left')
-    tk.Label(header, text='FM TOWNS    /    '+VERSION+'    /    R3', fg='#97e7d9', bg=navy).pack(side='right')
+    tk.Label(header, text='FM TOWNS    /    '+VERSION+'    /    R9', fg='#97e7d9', bg=navy).pack(side='right')
     box = ttk.Frame(w, padding=(20,14,20,16))
     box.grid(sticky='ew')
     box.columnconfigure(0, weight=1)
@@ -314,15 +366,40 @@ def gui():
         cards[d] = tk.StringVar()
         tk.Label(card, textvariable=cards[d], fg='#234966', bg='#e0ebf3').pack()
     ttk.Label(box, text='분할본은 트랙 01부터 마지막 음성 BIN까지 모두 필요합니다. 합본은 CD당 BIN 1개입니다.\n'
-              'CUE는 그대로 두세요. BIN을 자동으로 찾아 병합하고 새 CUE를 만듭니다.',
+              '80분 CD-R 3장용입니다. 각 디스크의 새 CUE로 기록하세요.',
               foreground='#30475a').grid(row=4, columnspan=2, sticky='w')
     ttk.Label(box, text='2    결과를 저장할 위치', font=bold).grid(row=5, columnspan=2, sticky='w', pady=(14,0))
     entry(6, dst)
-    ttk.Label(box, text='한글판은 Nadia-KR-v0.71 폴더에 저장합니다. 원본은 유지되며 여유 공간 1.5 GB가 필요합니다.',
+    ttk.Label(box, text='원본과 기존 결과는 덮어쓰지 않습니다. 모노는 3.4 GB, 스테레오는 1.6 GB의 작업 공간을 권장합니다.',
               foreground='#30475a').grid(row=7, columnspan=2, sticky='w')
+    audio = tk.StringVar(value='mono')
+    audio_hint = tk.StringVar()
+    ttk.Label(box, text='3    CD 음성 출력', font=bold).grid(row=8, columnspan=2, sticky='w', pady=(12, 4))
+    choices = tk.Frame(box, bg='#e0ebf3', padx=8, pady=5)
+    choices.grid(row=9, columnspan=2, sticky='ew')
+    for i, (mode, caption) in enumerate([
+            ('mono', '모노  ·  양쪽에 같은 대사 (권장)'),
+            ('stereo', '스테레오  ·  원본 좌우 분리')]):
+        choices.columnconfigure(i, weight=1, uniform='audio')
+        rb = tk.Radiobutton(choices, text=caption, variable=audio, value=mode,
+                            font=bold, anchor='w', bg='#e0ebf3', activebackground='#e0ebf3',
+                            fg=navy, selectcolor='white')
+        rb.grid(row=0, column=i, sticky='ew')
+        fields.append(rb)
+
+    def audio_changed(*_):
+        choice = audio.get()
+        detail = ('대사를 양쪽에서 똑같이 재생합니다.  ·  약 2.51 GB' if choice == 'mono'
+                  else '장면에 따라 대사가 한쪽에서만 들립니다.  ·  약 1.49 GB')
+        audio_hint.set(f'{output_folder(choice)}  /  {detail}')
+
+    audio.trace_add('write', audio_changed)
+    audio_changed()
+    ttk.Label(box, textvariable=audio_hint, foreground=teal).grid(
+        row=10, columnspan=2, sticky='w', pady=(5, 0))
     progress = ttk.Progressbar(box, maximum=100)
-    progress.grid(row=8, columnspan=2, sticky='ew', pady=(14,5))
-    ttk.Label(box, textvariable=status).grid(row=9, columnspan=2, sticky='w', pady=(0,10))
+    progress.grid(row=11, columnspan=2, sticky='ew', pady=(14,5))
+    ttk.Label(box, textvariable=status).grid(row=12, columnspan=2, sticky='w', pady=(0,10))
     q = queue.Queue()
 
     def reset(*args):
@@ -331,7 +408,7 @@ def gui():
         status.set('원본 검사   →   CD별 병합   →   원본 해시 확인   →   한글 패치 및 검증')
         progress['value'] = 0
 
-    def worker(folder, dest, mode):
+    def worker(folder, dest, mode, choice):
         def notify(msg, n):
             q.put((msg, n))
 
@@ -341,10 +418,10 @@ def gui():
         try:
             if mode == 'check':
                 identify(Path(folder).resolve(), notify, report)
-                notify('원본 3장 확인 완료. 병합 후 한글 패치를 눌러 진행하세요.', 100)
+                notify('원본 3장을 확인했습니다. ‘한글 패치’을 눌러 진행하세요.', 100)
                 q.put(('', -1))
             else:
-                result = build(folder, dest, notify, merge_only=mode == 'merge', report=report)
+                result = build(folder, dest, notify, merge_only=mode == 'merge', report=report, audio=choice)
                 q.put((str(result), -1))
         except Exception as exc:
             q.put((str(exc), -2))
@@ -368,7 +445,7 @@ def gui():
                 messagebox.showerror('확인 필요', msg)
             elif mode != 'check':
                 hint = ('일본판 BIN/CUE 3쌍을 만들었습니다. 한글 패치는 적용하지 않았습니다.'
-                        if mode == 'merge' else 'RetroArch에서는 NADIA-KR.m3u를 여세요.')
+                        if mode == 'merge' else '기존 판은 BIN·CUE 6개를 함께 교체하고 세이브는 유지하세요.\nKairoTowns는 모든 파일 다시 확인 후 CD A, RetroArch는 NADIA-KR.m3u를 여세요.')
                 if messagebox.askyesno('병합 완료' if mode == 'merge' else '패치 완료',
                                        msg+'\n\n'+hint+'\n결과 폴더를 열까요?') and os.name == 'nt':
                     os.startfile(msg)
@@ -381,18 +458,19 @@ def gui():
         if not folder or (mode != 'check' and not parent):
             messagebox.showinfo('폴더 선택', '일본판 CD 3장이 있는 상위 폴더를 선택하세요.' if not folder else '저장 위치를 지정하세요.')
             return
-        dest = Path(parent) / ('Nadia-JP-Merged' if mode == 'merge' else 'Nadia-KR-'+VERSION)
+        choice = audio.get()
+        dest = Path(parent) / ('Nadia-JP-Merged' if mode == 'merge' else output_folder(choice))
         w.protocol('WM_DELETE_WINDOW', lambda: messagebox.showinfo('작업 중', '파일 검증이 끝날 때까지 기다려 주세요.'))
         reset()
         status.set('하위 폴더에서 일본판 BIN을 찾고 있습니다.')
         for widget in fields:
             widget.configure(state='disabled')
-        threading.Thread(target=worker, args=(folder,dest,mode)).start()
+        threading.Thread(target=worker, args=(folder,dest,mode,choice)).start()
         w.after(80, poll, mode)
 
     actions = tk.Frame(box)
-    actions.grid(row=10, columnspan=2, sticky='ew')
-    for i, (mode, title) in enumerate([('check','원본 검사'),('merge','원본 병합만'),('patch','병합 후 한글 패치')]):
+    actions.grid(row=13, columnspan=2, sticky='ew')
+    for i, (mode, title) in enumerate([('check','원본 검사'),('merge','원본 병합만'),('patch','한글 패치')]):
         actions.columnconfigure(i, weight=2 if i == 2 else 1)
         button = tk.Button(actions, text=title, command=lambda m=mode: start(m),
                            bg=teal if i == 2 else '#d8e1ea', fg='white' if i == 2 else navy,
@@ -413,9 +491,11 @@ if __name__ == '__main__':
             if len(args) == 2 and args[0] == '--check':
                 identify(Path(args[1]).resolve(), lambda s, n: print(s) if sys.stdout else None,
                          lambda d, info: print(d, info) if sys.stdout else None)
-            elif len(args) == 2 or (len(args) == 3 and args[0] == '--merge-only'):
+            elif ((len(args) == 2 and not args[0].startswith('--')) or
+                  (len(args) == 3 and args[0] in ('--merge-only', '--mono', '--stereo'))):
                 build(args[-2], args[-1], lambda s, n: print(s) if sys.stdout else None,
-                      merge_only=len(args) == 3)
+                      merge_only=args[0] == '--merge-only',
+                      audio='stereo' if args[0] == '--stereo' else 'mono')
             else:
                 sys.exit(2)
         except Exception as e:
