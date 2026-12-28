@@ -1,4 +1,4 @@
-# v0.7 파일 검증
+# v0.71 파일 검증
 
 [패치 및 실행 안내](../README.md) · [패처가 사용하는 해시 데이터](../patch/manifest.json)
 
@@ -9,22 +9,22 @@
 | CD | 구분 | SHA-256 |
 |:--:|:--:|:--|
 | A | 패치 전 | `08470370d4ed9cc6362fe30e9cadfd8142713a507d03932873aaf0230f871ca2` |
-| A | 패치 후 | `80068b493faad3067bf51eb2ba1aef02d524311764d8d4fd50471f57d3a075e5` |
+| A | 패치 후 | `e7e2381b5673afe2465b667ffa7148e8a4bff7725ad603ca3feb97f023fb31e6` |
 | B | 패치 전 | `73e8ef171d383803d9e769893189b842db362ae288b31bdf431d8c31180f281f` |
-| B | 패치 후 | `c9a6bf45c266243f95d379879a597e21691bb2e90bb333248fd30724cf0fd9e1` |
+| B | 패치 후 | `5be70a782014fcc18593415b10ccfd9abb09f16a11ff21240d9308810b6426a0` |
 | C | 패치 전 | `70fe5c5e5ac8a8cc00a4110d7af3b4393a71c4e1054a67e1b9ed95b4d2338257` |
-| C | 패치 후 | `8702a26656c21aac06a73f33273f58a1fb44e15e0698ae940d7791b1d09c7b1d` |
+| C | 패치 후 | `52b6f43473c050625b814913e4bdea31eeee0fa0c0d63ea2686278aab9b5957a` |
 
 ## 트랙 01 SHA-256
 
 | CD | 구분 | SHA-256 |
 |:--:|:--:|:--|
 | A | 패치 전 | `a5d2f3d7a314cb38c1a1256c4d43a11e2735ae19021c2e8b206c9494c9f89fea` |
-| A | 패치 후 | `d2a14bbbcbfc610c30e6dcf51665f6ccfce89162b289b41a4ddbc60add4480f7` |
+| A | 패치 후 | `2ddd13006d73090cd95519f1592245767acdf5e8428ee29303411d65cd374ee4` |
 | B | 패치 전 | `28880bf0d786c76ffb8748985374cac54194d492059984edf29a62402edbafb4` |
-| B | 패치 후 | `eaa841f3cea616eae226d21478de1c715b86baf6aa126952206ddf2dc69bd0c3` |
+| B | 패치 후 | `5f432d9d4bd003a1f17708863f1ab5488f7a5c0c38e6d28eb1210c52bc29780a` |
 | C | 패치 전 | `047c15d97e50b384e1ee8a96c550f07b3564df4283b7c1d2452d753e759fdc8b` |
-| C | 패치 후 | `4c51ab6fc142a2e5f89f74e15af710cd5c10f9d7e63e282c2456d329f1abd3d2` |
+| C | 패치 후 | `88d88db84312b70d49867c8e706d3eedd67efd4ef44c45347a3691ccd2de4eb9` |
 
 ## 일본판 분할 BIN
 
@@ -91,19 +91,19 @@
 
 | 파일 | SHA-256 |
 | --- | --- |
-| `NADIA-A-Track01.bps` | `a57d7ee5e3fc7debf93c5327acc346f2d865ee83c67ab8faa1ce7629c821f36a` |
-| `NADIA-B-Track01.bps` | `7cbfea2790078ce1f586d681c733baf7f63f3b4d13edb9a40c8b9d64f6e97864` |
-| `NADIA-C-Track01.bps` | `0156f462959d31148837ff5b4b636842f26917747ebed7f5878227d6063328f1` |
+| `NADIA-A-Track01.bps` | `bffb6eb5aaf928773c406b3aba413debea7885a7e21ba27c5da369f794109583` |
+| `NADIA-B-Track01.bps` | `6e784beb61fb436b48075a55bfad494a9ff77be8bd97fbdb718603d473be13c1` |
+| `NADIA-C-Track01.bps` | `8e056aa0428ccb385e4e733b5ada3c4f54081b9dd21b585b3c4e6d30ec0ef5ea` |
 
 ## 패치 직후 생성 파일
 
 | 파일 | SHA-256 |
 | --- | --- |
-| `NADIA-A.bin` | `80068b493faad3067bf51eb2ba1aef02d524311764d8d4fd50471f57d3a075e5` |
+| `NADIA-A.bin` | `e7e2381b5673afe2465b667ffa7148e8a4bff7725ad603ca3feb97f023fb31e6` |
 | `NADIA-A.cue` | `079d84db8fc2155605715023e725b00bfd0462d0243385808ef6fca9a7b5d56d` |
-| `NADIA-B.bin` | `c9a6bf45c266243f95d379879a597e21691bb2e90bb333248fd30724cf0fd9e1` |
+| `NADIA-B.bin` | `5be70a782014fcc18593415b10ccfd9abb09f16a11ff21240d9308810b6426a0` |
 | `NADIA-B.cue` | `71c98c3d0b1814c8319d10eb39d8522ea9987ec215e00b1f45ef366e987ff04a` |
-| `NADIA-C.bin` | `8702a26656c21aac06a73f33273f58a1fb44e15e0698ae940d7791b1d09c7b1d` |
+| `NADIA-C.bin` | `52b6f43473c050625b814913e4bdea31eeee0fa0c0d63ea2686278aab9b5957a` |
 | `NADIA-C.cue` | `8436dd430dea0f2f78e70eea803f60161e2735266b41a7dfe3cc61f611228df4` |
 | `NADIA-KR.m3u` | `39a5d9ebfff2e954d5689383402a03911b48045ba6a6dd05ae2a3303dbff691d` |
 | `NADIA-USER.hdm` | `1803b461891d8d286c890d002406840fe4d4056d4adb4d9ecd68b811437c2394` |

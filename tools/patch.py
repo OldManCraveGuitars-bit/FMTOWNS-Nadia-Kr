@@ -11,7 +11,7 @@ import sys
 import tempfile
 import zlib
 
-VERSION = 'v0.7'
+VERSION = 'v0.71'
 DATA = (Path(sys._MEIPASS) if getattr(sys, 'frozen', False)
         else Path(__file__).resolve().parents[1]) / 'patch'
 MANIFEST = json.loads((DATA / 'manifest.json').read_text('utf8'))
@@ -235,7 +235,7 @@ Nadia   ← 이 상위 폴더 선택
 나오면 해당 번호의 원본 BIN과 상위 폴더를 다시 확인하세요.
 
 ‘병합 후 한글 패치’는 CD별 병합과 원본 검증을 먼저 진행합니다.
-한글판은 Nadia-KR-v0.7에 저장됩니다. RetroArch에서는
+한글판은 Nadia-KR-v0.71에 저장됩니다. RetroArch에서는
 NADIA-KR.m3u를 열고, 실기용으로 기록할 때는 각 CUE를 여세요.
 
 ‘원본 병합만’은 일본판 BIN/CUE 3쌍을 Nadia-JP-Merged에 저장합니다.
@@ -251,7 +251,7 @@ def gui():
         import ctypes
         ctypes.windll.user32.SetProcessDPIAware()
     w = tk.Tk()
-    w.title('신비한 바다의 나디아  ·  한글 패치 '+VERSION+'  ·  패처 R2')
+    w.title('신비한 바다의 나디아  ·  한글 패치 '+VERSION+'  ·  패처 R3')
     w.resizable(True, False)
     w.columnconfigure(0, weight=1)
     w.option_add('*Font', '{Malgun Gothic} 10')
@@ -261,7 +261,7 @@ def gui():
     header.grid(sticky='ew')
     tk.Label(header, text='신비한 바다의 나디아', fg='white', bg=navy,
              font=('Malgun Gothic', 16, 'bold')).pack(side='left')
-    tk.Label(header, text='FM TOWNS    /    '+VERSION+'    /    R2', fg='#97e7d9', bg=navy).pack(side='right')
+    tk.Label(header, text='FM TOWNS    /    '+VERSION+'    /    R3', fg='#97e7d9', bg=navy).pack(side='right')
     box = ttk.Frame(w, padding=(20,14,20,16))
     box.grid(sticky='ew')
     box.columnconfigure(0, weight=1)
@@ -318,7 +318,7 @@ def gui():
               foreground='#30475a').grid(row=4, columnspan=2, sticky='w')
     ttk.Label(box, text='2    결과를 저장할 위치', font=bold).grid(row=5, columnspan=2, sticky='w', pady=(14,0))
     entry(6, dst)
-    ttk.Label(box, text='한글판은 Nadia-KR-v0.7 폴더에 저장합니다. 원본은 유지되며 여유 공간 1.5 GB가 필요합니다.',
+    ttk.Label(box, text='한글판은 Nadia-KR-v0.71 폴더에 저장합니다. 원본은 유지되며 여유 공간 1.5 GB가 필요합니다.',
               foreground='#30475a').grid(row=7, columnspan=2, sticky='w')
     progress = ttk.Progressbar(box, maximum=100)
     progress.grid(row=8, columnspan=2, sticky='ew', pady=(14,5))

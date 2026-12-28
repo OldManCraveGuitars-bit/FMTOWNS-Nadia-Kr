@@ -1,12 +1,33 @@
 <p align="center"><img src="screenshots/title.png" width="720" alt="신비한 바다의 나디아 한글 타이틀"></p>
 
-# 신비한 바다의 나디아 · FM TOWNS 한글 패치 v0.7
+# 신비한 바다의 나디아 · FM TOWNS 한글 패치 v0.71
 
-**[Windows 패처 R2 다운로드](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/FMTOWNS-Nadia-Kr-v0.7-Windows-R2.zip)** · [릴리스 안내](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/tag/v0.7) · [트랙별 해시](docs/HASHES.md) · [오류 제보](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/issues)
+**[Windows 패처 R3 다운로드](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.71/FMTOWNS-Nadia-Kr-v0.71-Windows-R3.zip)** · [릴리스 안내](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/tag/v0.71) · [트랙별 해시](docs/HASHES.md) · [오류 제보](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/issues)
 
 FM TOWNS 일본판 《신비한 바다의 나디아》 CD 3장에 적용하는 비공식 한글 패치입니다. 장과 나디아의 대화부터 노틸러스호 함교의 명령, 그라탱을 조사할 때 나오는 지문까지 한국어로 읽을 수 있습니다.
 
-| 항목 | v0.7에 적용한 내용 |
+## v0.71에서 고친 문제
+
+음성 자막과 본문이 같은 줄에 겹쳐 첫 글자가 뭉개지던 문제를 수정했습니다. 본문이 시작되면 겹치는 자막을 먼저 지우고, 음성이 이어지면 빈 줄에 다시 표시합니다. 네 줄이 모두 차면 자막이 대화창 위로 이동합니다.
+
+**v0.7에서 업데이트할 때** 일본판 원본에 R3 패처를 적용하세요. 게임 안에서 저장하고 종료한 뒤 세이브를 백업하세요. 기존 폴더에서는 **NADIA-A.bin, NADIA-B.bin, NADIA-C.bin 세 파일만 교체**하세요. 저장용 HDM과 D77은 그대로 두고 새로 부팅한 뒤 게임 안에서 불러오세요. 이전 버전에서 만든 에뮬레이터 저장 상태에는 수정 전 코드가 남아 있습니다.
+
+| v0.7 | v0.71 |
+|:---:|:---:|
+| ![함교 글자 겹침](screenshots/bridge-before.png) | ![함교 글자 수정](screenshots/bridge-after.png) |
+
+전투 장면도 비교할 수 있습니다.
+
+| 대사 | v0.7 | v0.71 |
+| --- | --- | --- |
+| 여덟 발 중 먼저 날아온… | [수정 전](screenshots/torpedoes-before.png) | [수정 후](screenshots/torpedoes-after.png) |
+| 조타장이 필사적으로… | [수정 전](screenshots/helm-before.png) | [수정 후](screenshots/helm-after.png) |
+
+세 장면을 PC에서 재생해 본문 글자가 원래 글꼴과 일치하는지 확인했습니다. 음성 자막 3,647개는 본문과 첫 줄이 겹치는 조건으로 자동 검사했습니다.
+
+## 한글화 범위
+
+| 항목 | v0.71에 적용한 내용 |
 | --- | --- |
 | 대사와 메뉴 | 본문 2,404건, 메뉴 1,115건, 명령과 화면 지문 225건을 번역했습니다. 시스템 문구 26건과 크레디트 80줄도 반영했습니다. |
 | 타이틀과 글꼴 | 원작의 붓글씨를 살린 한글 로고와 Neo둥근모 기반 글꼴을 적용했습니다. 띄어쓰기는 반각으로 맞췄고 상단의 영문 명령은 유지했습니다. |
@@ -39,18 +60,14 @@ PC와 Retroid Pocket Nova에서 개발 중 촬영한 화면입니다. 일부 문
 
 ## 패치 방법
 
-### Windows 패처 R2 · 병합부터 한 번에 진행하기
+### Windows 패처 R3 · 병합부터 한 번에 진행하기
 
-**[자동 병합 패처 R2 다운로드](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/FMTOWNS-Nadia-Kr-v0.7-Windows-R2.zip)** · [ZIP과 EXE의 SHA-256](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.7/SHA256SUMS-v0.7-Windows-R2.txt)
+**[자동 병합 패처 R3 다운로드](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.71/FMTOWNS-Nadia-Kr-v0.71-Windows-R3.zip)** · [ZIP과 EXE의 SHA-256](https://github.com/OldManCraveGuitars-bit/FMTOWNS-Nadia-Kr/releases/download/v0.71/SHA256SUMS-v0.71-R3.txt)
 
-이미 v0.7 한글판을 만들었다면 다시 패치할 필요가 없습니다.
-
-![Windows 패처 R2](screenshots/patcher-r2.jpg)
-
-1. Windows 64비트에서 R2 ZIP을 풀고 `NadiaPatcher.exe`를 실행하세요.
+1. Windows 64비트에서 R3 ZIP을 풀고 `NadiaPatcher.exe`를 실행하세요.
 2. 일본판 CD 3장이 들어 있는 **Nadia 폴더 하나**를 선택하세요. 원본이 압축되어 있다면 먼저 풀어 주세요. 파일은 PC 안에서 처리합니다.
 3. 결과를 저장할 상위 폴더를 고르세요. 작업당 약 1.5 GB가 필요합니다.
-4. **병합 후 한글 패치**를 누르세요. CD별로 원본을 합치고 세 장의 SHA-256을 확인한 뒤 데이터 트랙만 패치합니다. 결과는 새 폴더 `Nadia-KR-v0.7`에 저장됩니다.
+4. **병합 후 한글 패치**를 누르세요. CD별로 원본을 합치고 세 장의 SHA-256을 확인한 뒤 데이터 트랙만 패치합니다. 결과는 새 폴더 `Nadia-KR-v0.71`에 저장됩니다.
 
 ~~~text
 Nadia                       ← 이 폴더를 선택
@@ -72,7 +89,7 @@ Nadia                       ← 이 폴더를 선택
 
 ### RetroArch
 
-**Fujitsu - FM Towns (Geartowns)** 코어에서 `NADIA-KR.m3u`를 여세요. 다른 기기로 옮길 때는 결과 폴더의 파일 8개를 함께 복사하세요.
+**Fujitsu - FM Towns (Geartowns)** 코어에서 `NADIA-KR.m3u`를 여세요. 처음 설치할 때는 결과 폴더의 파일 8개를 함께 복사하세요. v0.7에서 업데이트할 때는 위 안내대로 BIN 세 개만 교체하세요.
 
 - 테스트 환경에서는 시스템 디렉터리의 `geartowns` 폴더에 `FMT_SYS.ROM`, `FMT_DOS.ROM`, `FMT_FNT.ROM`, `FMT_DIC.ROM`, `FMT_F20.ROM`, `MYTOWNS.ROM`을 두고 메모리 4 MB, CD-ROM 부팅으로 설정했습니다.
 - CD 교체 안내가 뜨면 **빠른 메뉴 → 디스크 제어 → 꺼내기 → NADIA B 또는 C 선택 → 넣기**를 진행한 뒤 게임의 안내창을 클릭하세요.
@@ -91,11 +108,11 @@ A로 부팅하고 교체 안내에 따라 B와 C를 넣습니다. 저장하려�
 | CD | 구분 | SHA-256 |
 |:--:|:--:|:--|
 | A | 패치 전 | `08470370d4ed9cc6362fe30e9cadfd8142713a507d03932873aaf0230f871ca2` |
-| A | 패치 후 | `80068b493faad3067bf51eb2ba1aef02d524311764d8d4fd50471f57d3a075e5` |
+| A | 패치 후 | `e7e2381b5673afe2465b667ffa7148e8a4bff7725ad603ca3feb97f023fb31e6` |
 | B | 패치 전 | `73e8ef171d383803d9e769893189b842db362ae288b31bdf431d8c31180f281f` |
-| B | 패치 후 | `c9a6bf45c266243f95d379879a597e21691bb2e90bb333248fd30724cf0fd9e1` |
+| B | 패치 후 | `5be70a782014fcc18593415b10ccfd9abb09f16a11ff21240d9308810b6426a0` |
 | C | 패치 전 | `70fe5c5e5ac8a8cc00a4110d7af3b4393a71c4e1054a67e1b9ed95b4d2338257` |
-| C | 패치 후 | `8702a26656c21aac06a73f33273f58a1fb44e15e0698ae940d7791b1d09c7b1d` |
+| C | 패치 후 | `52b6f43473c050625b814913e4bdea31eeee0fa0c0d63ea2686278aab9b5957a` |
 
 <details>
 <summary>트랙 01 패치 전후 SHA-256 · 각 62,445,600바이트</summary>
@@ -103,11 +120,11 @@ A로 부팅하고 교체 안내에 따라 B와 C를 넣습니다. 저장하려�
 | CD | 구분 | SHA-256 |
 |:--:|:--:|:--|
 | A | 패치 전 | `a5d2f3d7a314cb38c1a1256c4d43a11e2735ae19021c2e8b206c9494c9f89fea` |
-| A | 패치 후 | `d2a14bbbcbfc610c30e6dcf51665f6ccfce89162b289b41a4ddbc60add4480f7` |
+| A | 패치 후 | `2ddd13006d73090cd95519f1592245767acdf5e8428ee29303411d65cd374ee4` |
 | B | 패치 전 | `28880bf0d786c76ffb8748985374cac54194d492059984edf29a62402edbafb4` |
-| B | 패치 후 | `eaa841f3cea616eae226d21478de1c715b86baf6aa126952206ddf2dc69bd0c3` |
+| B | 패치 후 | `5f432d9d4bd003a1f17708863f1ab5488f7a5c0c38e6d28eb1210c52bc29780a` |
 | C | 패치 전 | `047c15d97e50b384e1ee8a96c550f07b3564df4283b7c1d2452d753e759fdc8b` |
-| C | 패치 후 | `4c51ab6fc142a2e5f89f74e15af710cd5c10f9d7e63e282c2456d329f1abd3d2` |
+| C | 패치 후 | `88d88db84312b70d49867c8e706d3eedd67efd4ef44c45347a3691ccd2de4eb9` |
 
 </details>
 
@@ -125,19 +142,19 @@ Get-FileHash -Algorithm SHA256 -Path .\NADIA-*.bin | Format-List Path, Hash
 | --- | ---: | ---: |
 | 일본판 | 3.03 | 자막 없음 |
 | 수정 전 한글판 | 2.82 | 63 |
-| v0.7 | 2.92 | 0 |
+| v0.7 측정값 | 2.92 | 0 |
 
-v0.7은 10차 시험판을 묶은 공개 버전입니다. 기계번역 초안을 수동으로 교정했습니다. 전 분기 완주와 모든 음성의 자막 타이밍, 배경에 남은 일본어는 검수 중입니다. 오류를 제보할 때는 CD 문자, 직전 선택지, 화면과 실행 환경을 함께 적어 주세요. 원본 이미지나 BIOS는 첨부하지 마세요.
+기계번역 초안을 수동으로 교정했습니다. 전 분기 완주와 모든 음성의 자막 타이밍, 배경에 남은 일본어는 검수 중입니다. 오류를 제보할 때는 CD 문자, 직전 선택지, 화면과 실행 환경을 함께 적어 주세요. 원본 이미지나 BIOS는 첨부하지 마세요.
 
 ## 패처 소스와 수동 적용
 
 [패처 소스](tools/patch.py)는 Python 3.10 이상에서 표준 라이브러리로 실행됩니다. 저장소 전체를 내려받고 루트에서 아래와 같이 실행하세요. 첫 인자는 원본 폴더, 두 번째 인자는 새로 만들 결과 폴더입니다. 인자 없이 실행하면 Tk 화면이 열립니다.
 
 ```powershell
-python tools/patch.py "D:\Nadia-JP" "D:\Nadia-KR-v0.7"
+python tools/patch.py "D:\Nadia-JP" "D:\Nadia-KR-v0.71"
 ```
 
-R2에서는 아래 두 명령으로 원본 검사와 일본판 병합만 실행할 수도 있습니다.
+아래 두 명령으로 원본 검사와 일본판 병합만 실행할 수도 있습니다.
 
 ~~~powershell
 python tools/patch.py --check "D:\Nadia-JP"
